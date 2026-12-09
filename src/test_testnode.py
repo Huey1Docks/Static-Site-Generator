@@ -1,0 +1,38 @@
+import unittest
+from textnode import TextNode, TextType
+
+
+class TestTextNode(unittest.TestCase):
+    def test_eq(self):
+        node = TextNode("This is a text node", TextType.BOLD)
+        node2 = TextNode("This is a text node", TextType.BOLD)
+        self.assertEqual(node, node2)
+        node3 = TextNode("This is a text node", TextType.TEXT)
+        node4 = TextNode("This is a text node", TextType.BOLD)
+        self.assertNotEqual(node3, node4)
+        node5 = TextNode("", TextType.IMAGE)
+        node6 = TextNode("This is a text node", TextType.IMAGE)
+        self.assertNotEqual(node5, node6)
+        node7 = TextNode(1234, TextType.BOLD)
+        node8 = TextNode(1234, TextType.BOLD)
+        self.assertEqual(node7, node8)
+
+    def test_url_property(self):
+        node = TextNode("This is a test node", TextType.TEXT, None)
+        self.assertIsNone(node.url)
+        node1 = TextNode("This is a test node", TextType.TEXT)
+        self.assertEqual(node, node1)
+
+    def test_not_eq_different_url(self):
+        node = TextNode("hi", TextType.LINK, "https://a.com")
+        node2 = TextNode("hi", TextType.LINK, "https://b.com")
+        self.assertNotEqual(node, node2)
+
+    def test_not_eq_url_vs_none(self):
+        node = TextNode("hi", TextType.LINK, "https://a.com")
+        node2 = TextNode("hi", TextType.LINK)
+        self.assertNotEqual(node, node2)
+
+
+if __name__ == "__main__":
+    unittest.main()
