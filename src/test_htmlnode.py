@@ -18,6 +18,16 @@ class HtmlNode(unittest.TestCase):
         self.assertEqual(
             self.node.props_to_html(), ' href="https://www.google.com" target="_blank"'
         )
+        node = HTMLNode(
+            "p",
+            "This is a test case",
+            None,
+            {
+                "href": "https://www.google.com",
+                "target": "__blank",
+            },
+        )
+        self.assertNotEqual(node.props_to_html(), None)
 
 
 class LeafNodeTest(unittest.TestCase):
