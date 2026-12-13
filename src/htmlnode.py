@@ -72,6 +72,7 @@ class ParentNode(HTMLNode):
 
         children_html = ""
         for child in self.children:
-            children_html += child.to_html()
+            text = child.to_html()
+            children_html += text
 
-        return f"<{self.tag} {self.props}> {children_html}</{self.tag}"
+        return f"<{self.tag}{self.props if self.props else ''}>{children_html}</{self.tag}>"
