@@ -3,12 +3,26 @@ from htmlnode import LeafNode
 
 
 class TextType(Enum):
-    TEXT = "text"
-    BOLD = "bold"
-    ITALIC = "italic"
-    CODE = "code"
-    LINK = "link"
-    IMAGE = "image"
+    pattern: str  # declaaration for typecheckers, not able to look beyond class level declaration
+    TEXT = ("text", "")
+    BOLD = ("bold", "**")
+    ITALIC = ("italic", "_")
+    CODE = ("code", "`")
+    LINK = ("link", "[]()")
+    IMAGE = ("image", "![]()")
+
+    def __new__(cls, define: str, pattern: str):
+        obj = object.__new__(cls)
+        obj._value_ = define
+        obj.pattern = pattern
+        return obj
+
+    @classmethod
+    def _missing_(cls, value):
+        for member in cls:
+            if member.pattern == value:
+                return member
+        return None
 
 
 class TextNode:
@@ -27,7 +41,7 @@ class TextNode:
         )
 
     def __repr__(self):
-        return f"TextNode({self.text}, {self.text_type},{self.url})"
+        return f"TextNode('{self.text}',{self.text_type},{self.url})"
 
 
 def text_node_to_html(text_node: TextNode) -> LeafNode:

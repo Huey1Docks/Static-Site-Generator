@@ -1,5 +1,6 @@
 import unittest
 from textnode import TextNode, TextType, text_node_to_html
+from inline_to_html import split_nodes_delimiter
 
 
 class TestTextNode(unittest.TestCase):
@@ -58,6 +59,60 @@ class TestTextNode(unittest.TestCase):
             text_node_to_html(node).to_html(),
             '<a href="https://boot.dev" alt="click">click</a>',
         )
+
+    def test_split_code(self):
+        nodes = [TextNode("This is a `code block` text", TextType.TEXT)]
+        self.assertEqual(
+            split_nodes_delimiter(nodes, "`", TextType.CODE),
+            [
+                TextNode("This is a ", TextType.TEXT),
+                TextNode("code block", TextType.CODE),
+                TextNode(" text", TextType.TEXT),
+            ],
+        )
+
+    def test_split_bold(self):
+        nodes = [TextNode("Some **bold** words", TextType.TEXT)]
+        self.assertEqual(
+            split_nodes_delimiter(nodes, "**", TextType.BOLD),
+            [
+                TextNode("Some ", TextType.TEXT),
+                TextNode("bold", TextType.BOLD),
+                TextNode(" words", TextType.TEXT),
+            ],
+        )
+
+    def test_split_multiple_sections(self):
+        nodes = [TextNode("a `b` c `d` e", TextType.TEXT)]
+        self.assertEqual(
+            split_nodes_delimiter(nodes, "`", TextType.CODE),
+            [
+                TextNode("a ", TextType.TEXT),
+                TextNode("b", TextType.CODE),
+                TextNode(" c ", TextType.TEXT),
+                TextNode("d", TextType.CODE),
+                TextNode(" e", TextType.TEXT),
+            ],
+        )
+
+    def test_split_no_delimiter(self):
+        nodes = [TextNode("plain text", TextType.TEXT)]
+        self.assertEqual(
+            split_nodes_delimiter(nodes, "`", TextType.CODE),
+            [TextNode("plain text", TextType.TEXT)],
+        )
+
+    def test_split_skips_non_text_nodes(self):
+        nodes = [TextNode("`not split`", TextType.BOLD)]
+        self.assertEqual(
+            split_nodes_delimiter(nodes, "`", TextType.CODE),
+            [TextNode("`not split`", TextType.BOLD)],
+        )
+
+    def test_split_unmatched_delimiter(self):
+        nodes = [TextNode("broken `code here", TextType.TEXT)]
+        with self.assertRaises(Exception):
+            split_nodes_delimiter(nodes, "`", TextType.CODE)
 
 
 if __name__ == "__main__":
