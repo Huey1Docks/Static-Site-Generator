@@ -1,5 +1,6 @@
 from enum import Enum
 from htmlnode import LeafNode
+import re
 
 
 class TextType(Enum):
@@ -68,3 +69,12 @@ def text_node_to_html(text_node: TextNode) -> LeafNode:
             )
         case _:
             raise ValueError(f"Unknown text type: {node}")
+
+
+def regex(text):
+    match = re.search(r"\w", text)
+
+    if match:
+        return match.group()
+    else:
+        return "No match found"
