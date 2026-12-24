@@ -1,7 +1,6 @@
 from textnode import TextType, TextNode
 import re
 
-
 def split_nodes_delimiter(
     old_nodes: list[TextNode], delimiter: str, text_type: TextType
 ) -> list[TextNode]:
@@ -130,3 +129,8 @@ def text_to_textnodes(text: str) -> list[TextNode]:
     nodes = split_nodes_link(nodes)
 
     return nodes
+    
+def markdown_to_blocks(markdown: str)-> list[str]:
+    blocks = []
+    blocks.extend(line.strip() for line in markdown.split('\n\n') if line.strip())
+    return blocks
