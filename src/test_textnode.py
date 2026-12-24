@@ -1,13 +1,6 @@
 import unittest
 from textnode import TextNode, TextType, text_node_to_html
-from inline_to_html import (
-    split_nodes_delimiter,
-    extract_markdown_images,
-    extract_markdown_links,
-    split_nodes_link,
-    split_nodes_image,
-    text_to_textnodes,
-)
+from inline_to_html import split_nodes_delimiter, markdown_to_blocks,extract_markdown_images,extract_markdown_links
 
 
 class TestTextNode(unittest.TestCase):
@@ -120,6 +113,21 @@ class TestTextNode(unittest.TestCase):
         nodes = [TextNode("broken `code here", TextType.TEXT)]
         with self.assertRaises(Exception):
             split_nodes_delimiter(nodes, "`", TextType.CODE)
+    
+    def test_two_paragraphs(self):
+        self.assertEqual(markdown_to_blocks("a\n\nb"), ["a","b"])
+
+    def test_extra_blank_lines(self):
+        self.assertEqual(markdown_to_blocks("a\n\n\n\nb"),["a","b"])
+    
+    def test_three_newlines_leaves_no_stray_newlines(self):
+        self.assertEqual(markdown_to_blocks("a\n\n\nb"),["a","b"])
+
+    def test_whitespaces_only_block_dropped(self):
+        self.assertEqual(markdown_to_blocks("a\n\n \n\nb"), ["a","b"])
+
+    def test_leading_and_trailing_blank_lines_dropped(self):
+        self.assertEqual(markdown_to_blocks(" a\n\n\nb "),["a","b"])
 
     def test_extract_markdown_images(self):
         matches = extract_markdown_images(
