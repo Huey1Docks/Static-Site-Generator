@@ -47,7 +47,7 @@ class TextNode:
 
 def text_node_to_html(text_node: TextNode) -> LeafNode:
     if not isinstance(text_node, TextNode):
-        raise TypeError("text_node must be an instance of class TextNode")
+        raise TypeError("txt_node must be an instance of class TextNode")
 
     node = text_node.text_type
     match node:
