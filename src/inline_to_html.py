@@ -222,5 +222,3 @@ def markdown_to_html_node(markdown: str):
             block_nodes.append(paragraph_to_html_node(block))
 
     return ParentNode("div", block_nodes)
-
-    return blocks_nodes
